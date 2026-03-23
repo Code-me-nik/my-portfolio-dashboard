@@ -18,6 +18,7 @@ const projectContainer = document.querySelector('.grid-inner');
       card.className = 'grid-inner glass-card ';
 
       console.log( repoResponse )
+      
 
       card.innerHTML = `
         <h4>${data.name}</h4>
