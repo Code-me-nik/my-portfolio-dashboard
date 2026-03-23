@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Portfolio Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Profile Header -->
+  <div class="profile card col-8 glass-card ">
+    <div class="profile-content">
+      <img class="avatar" id="avatarid">
+      <div>
+        <h2>more nikhil</h2>
+        <p>Designer + Developer</p>
+        <span class="git_profile"> profile name </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA Buttons -->
+  <div class="cta card col-4 glass-card ">
+    <button class="btn primary">View Full Portfolio</button>
+    <button class="btn">Connect on LinkedIn</button>
+     <a href="https://wa.me/918010953247" class="btn glass-button dark" target="_blank">
+      Message me
+    </a>
+  </div>
+
+  <!-- Social Cards -->
+  <div class="card col-3 glass-card linkedin">
+  
+    <div class="cardheader">
+      <i class="fa-brands fa-linkedin"></i>
+      <span>LinkedIn</span>
+    </div>
+  
+    <b>525 Followers</b>
+  
+    <a href="https://www.linkedin.com/in/more-nikhil-1839b6229/" class="btn glass-button" target="_blank">
+      View Profile
+    </a>
+  
+  </div>
+  
+  
+  
+  <div class="card col-3 glass-card github">
+  
+    <div class="cardheader">
+      <i class="fa-brands fa-github"></i>
+      <span>GitHub</span>
+    </div>
+  
+   <span> <b id="repos">198 </b> repositories </span> 
+  
+    <a href="https://github.com/Code-me-nik" class="btn glass-button" target="_blank"> View Profile </a>
+  
+  </div>
+  
+  
+  
+  <div class="card col-3 glass-card instagram">
+  
+    <div class="cardheader">
+      <i class="fa-brands fa-instagram"></i>
+      <span>Instagram<br> </span>
+    </div>
+  
+    <b> 5 Followers</b>
+  
+    <a href="https://www.instagram.com/nikhil990138/" class="btn glass-button" target="_blank">
+      View Profile
+    </a>
+  
+  </div>
+  
+  
+  
+  <div class="card col-3 glass-card whatsapp">
+  
+    <div class="cardheader">
+      <i class="fa-brands fa-whatsapp"></i>
+      <span>WhatsApp</span>
+    </div>
+
+    <a href="https://wa.me/918010953247" class="btn glass-button" target="_blank">
+      Message me
+    </a>
+  
+  </div>
+
+
+
+  <!-- Instagram Preview -->
+  <div class="card col-8 glass-card ">
+    <h3>Live github Preview</h3>
+    <div class="grid-inner glass-card ">
+      <div class="mini-card"></div>
+      <div class="mini-card"></div>
+      <div class="mini-card"></div>
+    </div>
+  </div>
+
+</div>
+
+
+<script type="module" src="githubapihandler.js"></script>
+<script type="module" src="githubresponsehandler.js"></script>
+</body>
+</html>

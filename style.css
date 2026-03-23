@@ -1,0 +1,182 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+  color:white;
+}
+
+/* CONTAINER */
+.container {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 16px;
+  padding: 16px;
+  background: #f5f7fa;
+
+}
+
+body , .container {
+  background-color: #121313;
+}
+
+.glass-card{
+  padding: 16px;
+  border-radius: 20px;
+  position: relative;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.066);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+/* GRID COLUMN SYSTEM */
+.col-1 { grid-column: span 1; }
+.col-2 { grid-column: span 2; }
+.col-3 { 
+  grid-column: span 2;
+        display: flex; 
+        flex-direction: column;
+        justify-content: space-between;
+
+      }
+.col-4 { 
+    grid-column: span 4;
+}
+.col-6 { grid-column: span 6; }
+.col-8 { grid-column: span 12; }
+.col-12 { grid-column: span 12; }
+
+/* PROFILE */
+.profile-content {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.avatar {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  padding:5px;
+  border:2px solid white;
+  box-shadow: 0 0 .2rem #fff,
+            0 0 .2rem #fff,
+            0 0 2rem #13fef6,
+            0 0 0.8rem #66f9f4,
+            0 0 2.8rem #c952f8,
+            0 0 1.3rem #bc13fe; 
+}
+
+.git_profile {
+  color: green;
+  font-size: 14px;
+}
+
+
+/* social media gradient */
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.5;
+  z-index: 1;
+}
+
+.card span{
+    position: relative;
+    z-index:2;
+}
+
+.linkedin::before {
+  background: linear-gradient(180deg, #208bf7, #fcfcfc1e);
+}
+
+.github::before {
+  background: linear-gradient(180deg, #051b31, #fcfcfc1e);
+}
+
+.instagram::before {
+  background: linear-gradient(180deg, #f034bb, #fcfcfc1e);
+}
+
+.whatsapp::before {
+  background: linear-gradient(180deg, #20e56f, #fcfcfc1e);
+}
+
+
+.fa-brands{
+  display:inline-flex ;
+  align-items: center ;
+ font-size:30px;
+}
+
+.fa-brands span{
+  padding:5px; 
+  font-size:15px;
+}
+
+
+
+/* BUTTONS */
+.btn {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 8px;
+  border: none;
+  border-radius: 8px;
+  background: #eee;
+  cursor: pointer;
+}
+
+.glass-button{
+  border-radius:30px;
+    background: rgba(255, 255, 255, 0.066);
+  border: 1px solid rgba(255, 255, 255, 0.438);
+  position: relative; 
+    z-index: 10; /* Higher number pulls it to the front */
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center ;
+}
+
+.btn.primary {
+  background: #3b82f6;
+  color: white;
+}
+
+.btn.dark {
+  background: black;
+  color: white;
+}
+
+.scanner{
+  width:100px;
+  height:100px;
+  position: relative;
+  z-index: 1;
+  align-self: center ;
+}
+/* INNER GRID */
+.grid-inner {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.mini-card {
+  height: 80px;
+  background: #ddd;
+  border-radius: 8px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .col-8, .col-4, .col-3 {
+    grid-column: span 12;
+  }
+}
