@@ -1,0 +1,71 @@
+/* avatar animation */
+
+.avatar {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 0 rgba(52, 152, 219, 0.7);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  70% {
+    box-shadow: 0 0 0 15px rgba(52, 152, 219, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(52, 152, 219, 0);
+  }
+}
+
+
+/* three buttons animation */
+
+
+/*  portfolio button  */
+.col-2 .btn {
+  border-radius:20px;
+  padding: 12px 28px;
+  background:#88a5a523 ;
+  color: #c0c1c1;
+  position: relative;
+  overflow: hidden;
+  transition: color 0.4s ease;
+  z-index: 1;
+  font-weight: 600;
+}
+
+.col-2.btn::before {
+  content: "";
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: #3a96ff;
+  transition: left 0.4s cubic-bezier(0.77, 0, 0.175, 1);
+  z-index: -1;
+}
+
+.col-2.btn:hover {
+  color: #ffffff;
+}
+
+.col-2 .btn:hover::before {
+  left: 0;
+}
+
+
+/* Hover: Lift and Glow */
+
+.glass-card {
+  transition: 
+    transform 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+    background 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 0.5s ease;
+    
+  will-change: transform; 
+}
+
+.glass-card:hover {
+  transform: translateY(-12px) scale(1.02);
+  border-color: rgba(255, 255, 255, 0.4);
+}

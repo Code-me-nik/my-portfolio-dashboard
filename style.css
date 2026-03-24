@@ -1,182 +1,196 @@
-/* RESET */
+/* RESET & BASE */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: Arial, sans-serif;
-  color:white;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; /* More modern font stack */
+  color: white;
+}
+
+body {
+  background-color: #0f1010; /* Slightly deeper black for better contrast */
+  line-height: 1.5;
 }
 
 /* CONTAINER */
 .container {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
-  grid-template-rows: repeat(3, 1fr);
-  gap: 16px;
-  padding: 16px;
-  background: #f5f7fa;
-
+  gap: 16px; /* Increased gap for a cleaner look */
+  padding: 40px 90px;
+  max-width: 1400px;
+  margin: 0 auto;
 }
 
-body , .container {
-  background-color: #121313;
-}
-
-.glass-card{
-  padding: 16px;
-  border-radius: 20px;
+/* GLASS CARD BASE */
+.glass-card {
+  padding: 24px; /* Consistent padding */
+  border-radius: 24px;
   position: relative;
   overflow: hidden;
-  background: rgba(255, 255, 255, 0.066);
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.057);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), 
+              box-shadow 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+              border-color 0.4s ease;
 }
 
-/* GRID COLUMN SYSTEM */
-.col-1 { grid-column: span 1; }
-.col-2 { grid-column: span 2; }
-.col-3 { 
-  grid-column: span 2;
-        display: flex; 
-        flex-direction: column;
-        justify-content: space-between;
-
-      }
-.col-4 { 
-    grid-column: span 4;
+.glass-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(255, 255, 255, 0.326);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
 }
-.col-6 { grid-column: span 6; }
-.col-8 { grid-column: span 12; }
-.col-12 { grid-column: span 12; }
 
-/* PROFILE */
+/* GRID SYSTEM */
+.col-1 { grid-column: span 8; }
+.col-2 { grid-column: span 4; }
+.col-3, .col-4, .col-5, .col-6 { 
+  grid-column: span 3; 
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 200px;
+}
+.col-7 { grid-column: span 12; }
+
+/* PROFILE SECTION */
 .profile-content {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 30px;
 }
 
 .avatar {
-  width: 150px;
-  height: 150px;
+  width: 180px;
+  height: 180px;
   border-radius: 50%;
-  padding:5px;
-  border:2px solid white;
-  box-shadow: 0 0 .2rem #fff,
-            0 0 .2rem #fff,
-            0 0 2rem #13fef6,
-            0 0 0.8rem #66f9f4,
-            0 0 2.8rem #c952f8,
-            0 0 1.3rem #bc13fe; 
+  object-fit: cover;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  padding: 5px;
+  transition: transform 0.5s ease;
 }
 
-.git_profile {
-  color: green;
-  font-size: 14px;
+.glass-card:hover .avatar {
+  transform: scale(1.05) rotate(2deg);
 }
 
-
-/* social media gradient */
-
-.card::before {
+/* SOCIAL MEDIA GRADIENTS - FIXED LAYERING */
+.linkedin::before, .github::before, .instagram::before, .whatsapp::before {
   content: "";
   position: absolute;
   inset: 0;
-  opacity: 0.5;
-  z-index: 1;
+  opacity: 0.15; /* Lower opacity for professional look */
+  z-index: 0; /* Move behind content */
+  transition: opacity 0.4s ease;
 }
 
-.card span{
-    position: relative;
-    z-index:2;
+.glass-card:hover::before {
+  opacity: 0.3; /* Brighten on hover */
 }
 
-.linkedin::before {
-  background: linear-gradient(180deg, #208bf7, #fcfcfc1e);
+.linkedin::before { background: linear-gradient(180deg, #29b4ff, transparent); }
+.github::before { background: linear-gradient(180deg, #262626, transparent); }
+.instagram::before { background: linear-gradient(180deg, #ef33c6, transparent); }
+.whatsapp::before { background: linear-gradient(180deg, #25d366, transparent); }
+
+/* CONTENT OVER GRADIENTS */
+.cardheader, .text, .glass-button, b {
+  position: relative;
+  z-index: 2; /* Ensures text is above the gradient background */
 }
 
-.github::before {
-  background: linear-gradient(180deg, #051b31, #fcfcfc1e);
+.text {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  margin: 10px 0;
 }
-
-.instagram::before {
-  background: linear-gradient(180deg, #f034bb, #fcfcfc1e);
-}
-
-.whatsapp::before {
-  background: linear-gradient(180deg, #20e56f, #fcfcfc1e);
-}
-
-
-.fa-brands{
-  display:inline-flex ;
-  align-items: center ;
- font-size:30px;
-}
-
-.fa-brands span{
-  padding:5px; 
-  font-size:15px;
-}
-
-
 
 /* BUTTONS */
-.btn {
+.glass-button {
   display: block;
   width: 100%;
-  padding: 10px;
-  margin-bottom: 8px;
-  border: none;
-  border-radius: 8px;
-  background: #eee;
-  cursor: pointer;
-}
-
-.glass-button{
-  border-radius:30px;
-    background: rgba(255, 255, 255, 0.066);
-  border: 1px solid rgba(255, 255, 255, 0.438);
-  position: relative; 
-    z-index: 10; /* Higher number pulls it to the front */
-    cursor: pointer;
-    text-decoration: none;
-    text-align: center ;
-}
-
-.btn.primary {
-  background: #3b82f6;
+  padding: 12px;
+  margin-top: 15px;
+  border-radius: 50px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   color: white;
+  text-decoration: none;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.3s ease;
 }
 
-.btn.dark {
-  background: black;
-  color: white;
+.glass-button:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.02);
 }
 
-.scanner{
-  width:100px;
-  height:100px;
-  position: relative;
-  z-index: 1;
-  align-self: center ;
-}
-/* INNER GRID */
+/* INSTAGRAM PREVIEW GRID */
 .grid-inner {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  margin-top: 10px;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 15px;
+  margin-top: 20px;
 }
 
 .mini-card {
-  height: 80px;
-  background: #ddd;
-  border-radius: 8px;
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #1a1a1a;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  opacity: 0;
+  transform: translateY(20px);
+  animation: cardAppear 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.mini-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.2, 1, 0.3, 1);
+}
+
+.mini-card:hover img {
+  transform: scale(1.15);
+  filter: brightness(0.7);
+}
+
+@keyframes cardAppear {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* STATS OVERLAY */
+.stats-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  font-size: 0.9rem;
+}
+
+.mini-card:hover .stats-overlay {
+  opacity: 1;
 }
 
 /* RESPONSIVE */
+@media (max-width: 1024px) {
+  .container { padding: 20px 40px; }
+}
+
 @media (max-width: 768px) {
-  .col-8, .col-4, .col-3 {
+  .col-1, .col-2, .col-3, .col-4, .col-5, .col-6, .col-7 {
     grid-column: span 12;
   }
+  .container { padding: 15px; }
+  .profile-content { flex-direction: column; text-align: center; }
 }
